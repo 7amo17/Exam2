@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>اختبار تحديد مستوى انجليزي للمبتدئين A1</title>
+<style>
+    body { font-family: 'Arial', sans-serif; background: #f5f5f9; padding: 20px; direction: rtl; text-align: right; }
+    .container { max-width: 700px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    h2 { text-align: center; color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 25px; }
+    .question { margin-bottom: 20px; padding: 15px; border: 1px solid #eee; border-radius: 5px; background-color: #fcfcfc; direction: ltr; text-align: left; }
+    .question h3 { font-size: 18px; margin-bottom: 15px; color: #333; }
+    .choices label { display: block; margin: 8px 0; cursor: pointer; }
+    .btn { display: block; width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; margin-top: 25px; transition: background 0.3s; }
+    .btn:hover { background: #1e7e34; }
+    .result-box { background: #e6f7ff; border: 1px solid #91d5ff; padding: 20px; margin-top: 30px; border-radius: 8px; direction: rtl; }
+    .error { background: #fff0f6; border: 1px solid #ffadd2; padding: 15px; margin-top: 15px; border-radius: 8px; direction: rtl; }
+    .error h4 { color: #d81e5b; margin-top: 0; }
+    input[type="text"] { padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; width: 100%; box-sizing: border-box; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>اختبار تحديد مستوى اللغة الإنجليزية (المستوى A1)</h2>
+    <label for="username">👤 الاسم:</label>
+    <input id="username" type="text">
+
+    <form id="examForm">
+        <div class="question">
+            <h3>1) She ___ happy.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q1" value="is"> is</label>
+                <label><input type="radio" name="q1" value="are"> are</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>2) What number is this: 5?</h3>
+            <div class="choices">
+                <label><input type="radio" name="q2" value="four"> four</label>
+                <label><input type="radio" name="q2" value="five"> five</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>3) I see two ___.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q3" value="cat"> cat</label>
+                <label><input type="radio" name="q3" value="cats"> cats</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>4) When you meet someone in the morning, you say:</h3>
+            <div class="choices">
+                <label><input type="radio" name="q4" value="Good evening"> Good evening</label>
+                <label><input type="radio" name="q4" value="Good morning"> Good morning</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>5) ___ is a pen. (تشير إلى قلم قريب)</h3>
+            <div class="choices">
+                <label><input type="radio" name="q5" value="That"> That</label>
+                <label><input type="radio" name="q5" value="This"> This</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>6) The color of a banana is ___.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q6" value="blue"> blue</label>
+                <label><input type="radio" name="q6" value="yellow"> yellow</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>7) ___ is my mother.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q7" value="He"> He</label>
+                <label><input type="radio" name="q7" value="She"> She</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>8) A ___ works in a school.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q8" value="pilot"> pilot</label>
+                <label><input type="radio" name="q8" value="teacher"> teacher</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>9) I ___ like coffee.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q9" value="don't"> don't</label>
+                <label><input type="radio" name="q9" value="doesn't"> doesn't</label>
+            </div>
+        </div>
+        <div class="question">
+            <h3>10) I sleep on a ___.</h3>
+            <div class="choices">
+                <label><input type="radio" name="q10" value="chair"> chair</label>
+                <label><input type="radio" name="q10" value="bed"> bed</label>
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="submitExam()">إرسال الامتحان 🚀</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const BOT_TOKEN = "7903542020:AAG-Kv90O7Un3E_G8VdYsyYG19SW9B2_ttY";
+const CHAT_ID = "-5092894595"; // الرقم اللي ظهرلك
+
+function submitExam() {
+    const name = document.getElementById("username").value.trim();
+    if (name === "" || name.split(" ").length < 2) {
+        alert("من فضلك أدخل اسمك ثنائي (الاسم والكنية)");
+        return;
+    }
+
+    const answers = { q1:"is", q2:"five", q3:"cats", q4:"Good morning", q5:"This", q6:"yellow", q7:"She", q8:"teacher", q9:"don't", q10:"bed" };
+    let score = 0;
+    let mistakes = [];
+    const totalQuestions = Object.keys(answers).length;
+
+    Object.keys(answers).forEach(q => {
+        const userAnswerEl = document.querySelector(`input[name="${q}"]:checked`);
+        const userAnswer = userAnswerEl ? userAnswerEl.value : null;
+        const qNum = parseInt(q.replace("q",""));
+        let errorType = (qNum%2===0) ? "مفردات (Vocabulary)" : "قواعد (Grammar)";
+        const questionTextEl = document.querySelector(`input[name="${q}"]`).closest('.question').querySelector('h3');
+        const questionText = questionTextEl ? questionTextEl.textContent.trim() : `السؤال رقم ${qNum}`;
+
+        if(userAnswer) {
+            if(userAnswer === answers[q]) score++;
+            else mistakes.push({number:qNum,type:errorType,question:questionText,correct:answers[q],wrong:userAnswer});
+        } else {
+            mistakes.push({number:qNum,type:errorType,question:questionText,correct:answers[q],missed:true});
+        }
+    });
+
+    let resultHTML = `<div class="result-box"><h3>✅ نتيجة الاختبار للطالب: ${name}</h3><p style="font-size:1.2em;font-weight:bold;color:#007bff;">الدرجة النهائية: ${score} من ${totalQuestions}</p><p>نسبة النجاح: ${Math.round((score/totalQuestions)*100)}%</p></div>`;
+
+    if(mistakes.length>0){
+        resultHTML += `<div class="error"><h4>⚠️ الأخطاء (${mistakes.length})</h4>`;
+        mistakes.forEach(m=>{
+            let wrongAns = m.missed ? "لم يتم اختيار إجابة." : `<span style="color:#d81e5b;">${m.wrong}</span>`;
+            resultHTML += `<p><strong>السؤال ${m.number} (${m.type}):</strong><br>السؤال: <span style="direction:ltr;display:inline-block;">${m.question}</span><br>الإجابة المختارة: ${wrongAns}<br>الإجابة الصحيحة: <span style="color:#28a745;direction:ltr;display:inline-block;">${m.correct}</span></p><hr style="border-color:#ffadd2;">`;
+        });
+        resultHTML += `</div>`;
+    }
+
+    document.getElementById("result").innerHTML = resultHTML;
+    document.querySelector(".btn").style.display='none';
+
+    // إرسال النتيجة للجروب
+    let telegramMsg = `👤 اسم الطالب: ${name}\n📊 النتيجة: ${score}/${totalQuestions}\n\n`;
+    mistakes.forEach(m=>{
+        let wrongAns = m.missed ? "لم يتم اختيار إجابة." : m.wrong;
+        telegramMsg += `❌ سؤال ${m.number} (${m.type})\nالسؤال: ${m.question}\nالإجابة المختارة: ${wrongAns}\nالإجابة الصحيحة: ${m.correct}\n\n`;
+    });
+
+    fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({chat_id:CHAT_ID,text:telegramMsg})
+    });
+}
+</script>
+
+</body>
+</html>
